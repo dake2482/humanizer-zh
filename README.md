@@ -19,21 +19,37 @@ Humanizer-zh 不用单个词或单个句式给文本下结论。它结合频率�
 
 ## 安装
 
-### Hermes Agent
+### 推荐：统一仓库 + 三端软链接
+
+将仓库克隆到统一目录后，软链接至各 AI 工具的 skills 目录，保持单一真值源：
 
 ```bash
-cp -r humanizer-zh ~/.hermes/skills/
+git clone https://github.com/dake2482/humanizer-zh.git ~/.gemini/config/repos/humanizer-zh
+
+ln -sfn ~/.gemini/config/repos/humanizer-zh ~/.gemini/config/skills/humanizer-zh
+ln -sfn ~/.gemini/config/repos/humanizer-zh ~/.claude/skills/humanizer-zh
+ln -sfn ~/.gemini/config/repos/humanizer-zh ~/.zcode/skills/humanizer-zh
 ```
 
-### Claude Code
+### 单独安装（Claude Code / Hermes Agent）
 
 ```bash
-git clone https://github.com/你的用户名/humanizer-zh.git ~/.claude/skills/humanizer-zh
+# Claude Code
+git clone https://github.com/dake2482/humanizer-zh.git ~/.claude/skills/humanizer-zh
+
+# Hermes Agent
+cp -r humanizer-zh ~/.hermes/skills/
 ```
 
 ### 其他 AI Agent
 
 将 `humanizer-zh` 文件夹放入对应工具的 skills 目录，确保 `SKILL.md` 及 `references/` 可被加载。
+
+## 管线协同与版本说明
+
+- **当前版本特性（v4.0+）**：整合通用与中文特有模式（覆盖第 30–39 条程式化引子、章节转场仪式、双主角巧合开场、借喻包装、洞察路标等），并将「中文破折号 `——` 一律去除」升级为硬规则。
+- **与 `seo-writer` 联动**：作为 `seo-writer` 两阶段中文去 AI 味的第一阶段，完成后再交由 `lieflat-less-ai-tone` 做脚本复检与白名单精修（保留 TLDR、表格、代码块等 SEO 结构件不动）。
+- **与多语言技能分工**：本技能专攻简体中文正文；其余 17 种非简中语言请使用 [dake2482/humanizer-multilingual](https://github.com/dake2482/humanizer-multilingual)。
 
 ## 使用
 
